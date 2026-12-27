@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="app-token" content="{{TOKEN}}">
+<meta name="app-version" content="{{VERSION}}">
+<meta name="color-scheme" content="dark light">
+<title>Local Voice Studio</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="rail" id="rail" aria-label="Local Voice Studio">
+    <div class="rail-head">
+    <a class="brand" href="#studio" aria-label="Local Voice Studio, home">
+      <div class="brand-badge">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <defs>
+            <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#6B4DFC"/>
+              <stop offset="100%" stop-color="#5937FF"/>
+            </linearGradient>
+            <radialGradient id="brandGlow" cx="0.82" cy="1" r="0.62">
+              <stop offset="0%" stop-color="#FFE355" stop-opacity="0.5"/>
+              <stop offset="100%" stop-color="#FFE355" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect width="48" height="48" rx="12" fill="url(#brandGrad)"/>
+          <rect width="48" height="48" rx="12" fill="url(#brandGlow)"/>
+          <g fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18.5" y="9" width="11" height="18" rx="5.5" fill="#FFFFFF" stroke="none"/>
+            <path d="M13.5 22.5a10.5 10.5 0 0 0 21 0"/>
+            <path d="M24 33v5.5"/>
+            <path d="M17.5 38.5h13"/>
+          </g>
+        </svg>
+      </div>
+      <div class="brand-words">
+        <b class="brand-title">Local Voice Studio</b>
+        <small class="brand-credit">Runs on this PC</small>
+      </div>
+    </a>
+    <button class="icon-btn" id="rail-toggle" type="button" title="Hide sidebar" aria-label="Hide sidebar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/><path d="m14.5 9.5-2.5 2.5 2.5 2.5"/></svg>
+    </button>
+    </div>
+    <button class="new-chat" id="new-chat" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      <span>New chat</span>
+    </button>
+    <nav class="nav" aria-label="Sections">
+      <a href="#voices" data-view="voices">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
+        <span>Voices</span>
+      </a>
+      <a href="#models" data-view="models">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><path d="M9 9h6v6H9z"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 15h3"/><path d="M1 9h3"/><path d="M1 15h3"/></svg>
+        <span>Models</span>
+      </a>
+      <a href="#settings" data-view="settings">
+        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Settings</span>
+      </a>
+    </nav>
+    <div class="chats-wrap">
+      <p class="chats-title">Chats</p>
+      <div class="chats" id="chats"></div>
+    </div>
+    <div class="rail-foot">
+      <div class="pc-chip" id="pc-chip" hidden></div>
+      <a class="subscribe" id="subscribe" href="#settings" aria-label="All processing stays on this PC">
+        <svg class="yt-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        <span>100% local</span>
+      </a>
+      <button class="theme" id="theme" type="button">Light look</button>
+    </div>
+  </aside>
+  <div class="rail-backdrop" id="rail-backdrop" hidden></div>
+  <button class="rail-open" id="rail-open" type="button" hidden title="Show sidebar" aria-label="Show sidebar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+  </button>
+  <main class="main" id="main" tabindex="-1">
+    <p class="loading">Starting up...</p>
+  </main>
+</div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<noscript>This app needs JavaScript switched on in the browser.</noscript>
+<script src="/app.js"></script>
+</body>
+</html>

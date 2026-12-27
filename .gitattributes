@@ -1,0 +1,9 @@
+# Plain line endings everywhere, so a file is the same on every PC.
+* text=auto eol=lf
+
+# Shell scripts must keep Unix line endings to run at all.
+*.sh text eol=lf
+*.desktop text eol=lf
+
+*.wav binary
+*.png binary

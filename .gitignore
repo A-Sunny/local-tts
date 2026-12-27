@@ -1,0 +1,14 @@
+# Everything the app downloads or creates on a user's PC
+data/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local test leftovers
+.token
+server.log
+
+# Editor / assistant / OS clutter
+.DS_Store
+.workbuddy-ai/
